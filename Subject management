@@ -1,0 +1,97 @@
+
+import java.util.Scanner;
+
+public class SubjectManagement {
+
+    static Scanner input = new Scanner(System.in);
+
+    static String[] subjects = new String[100];
+    static int subjectCount = 0;
+
+  
+    public static void addSubject() {
+        System.out.print("Enter subject name: ");
+        String name = input.nextLine();
+
+        subjects[subjectCount] = name;
+        subjectCount++;
+
+        System.out.println("Subject added successfully!");
+    }
+
+  
+    public static void viewSubjects() {
+        if (subjectCount == 0) {
+            System.out.println("No subjects available.");
+        } else {
+            System.out.println("\n===== SUBJECT LIST =====");
+
+            for (int i = 0; i < subjectCount; i++) {
+                System.out.println((i + 1) + ". " + subjects[i]);
+            }
+        }
+    }
+
+    
+    public static void editSubject() {
+        viewSubjects();
+
+        if (subjectCount > 0) {
+            System.out.print("Enter subject number to edit: ");
+            int number = Integer.parseInt(input.nextLine());
+
+            if (number >= 1 && number <= subjectCount) {
+                System.out.print("Enter new subject name: ");
+                subjects[number - 1] = input.nextLine();
+
+                System.out.println("Subject updated successfully!");
+            } else {
+                System.out.println("Invalid subject number.");
+            }
+        }
+    }
+
+  
+    public static void deleteSubject() {
+        viewSubjects();
+
+        if (subjectCount > 0) {
+            System.out.print("Enter subject number to delete: ");
+            int number = Integer.parseInt(input.nextLine());
+
+            if (number >= 1 && number <= subjectCount) {
+
+                for (int i = number - 1; i < subjectCount - 1; i++) {
+                    subjects[i] = subjects[i + 1];
+                }
+
+                subjectCount--;
+
+                System.out.println("Subject deleted successfully!");
+            } else {
+                System.out.println("Invalid subject number.");
+            }
+        }
+    }
+
+
+    public static void connectTaskToSubject() {
+        viewSubjects();
+
+        if (subjectCount > 0) {
+            System.out.print("Enter task name: ");
+            String task = input.nextLine();
+
+            System.out.print("Enter subject number: ");
+            int number = Integer.parseInt(input.nextLine());
+
+            if (number >= 1 && number <= subjectCount) {
+                System.out.println(task + " is now connected to "
+                        + subjects[number - 1] + ".");
+            } else {
+                System.out.println("Invalid subject number.");
+            }
+        }
+    }
+
+}
